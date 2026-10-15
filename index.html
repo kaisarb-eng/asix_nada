@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0F0F0F">
+  <title>asixnada - Music Streamer</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: #0F0F0F;
+      overflow: hidden;
+    }
+    iframe {
+      display: block;
+      border: 0;
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+    }
+  </style>
+</head>
+<body>
+  <iframe id="app" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>
+
+  <script>
+    var URL_APLIKASI = "https://script.google.com/macros/s/AKfycbwbwTXS2SZAGg-m7EEfUS3wFWLCemsf_IFTOKpVMXXipryjb_KZSeYA5kwPzFvYUJKvIQ/exec";
+    document.getElementById("app").src = URL_APLIKASI;
+  </script>
+</body>
+</html>
