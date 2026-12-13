@@ -1,79 +1,1129 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="dark">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <meta name="theme-color" content="#0F0F0F">
   <meta name="description" content="Asix Musix - Music Streamer by Asix_Studio. Asix Selalu Itu Keren.">
   <title>Asix Musix - Music Streamer</title>
 
-  <!-- Favicon (file ada di folder yang sama dengan index.html ini) -->
+  <!-- Favicon (file ada di folder yang sama dengan index.html di repo GitHub) -->
   <link rel="icon" href="favicon.ico?v=2" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=2">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
 
+  <!-- Google Fonts: Roboto -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <!-- FontAwesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Roboto', 'system-ui', 'Arial', 'sans-serif']
+          },
+          colors: {
+            asixOrange: '#FF6B00',
+            asixDark: '#0F0F0F',
+            asixCard: '#181818',
+            asixCardHover: '#242424',
+            asixBorder: '#2A2A2A'
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- KONFIGURASI ASIX MUSIX (ubah URL backend, logo, nama, dan running text di sini saja) -->
+  <script>
+    var ASIX_CONFIG = {
+      appName: 'Asix Musix',
+      baseTitle: 'Asix Musix - Music Streamer',
+      // URL Backend JSON API Google Apps Script (YouTube Data API v3 Proxy)
+      apiUrl: 'https://script.google.com/macros/s/AKfycbwbwTXS2SZAGg-m7EEfUS3wFWLCemsf_IFTOKpVMXXipryjb_KZSeYA5kwPzFvYUJKvIQ/exec',
+      // Logo bulat 96px (WebP, base64). Untuk ganti logo, tempel data URL baru di sini.
+      logoSrc: 'data:image/webp;base64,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',
+      // Teks berjalan di bawah header. Tambah/ubah/hapus baris sesuka hati.
+      runningText: [
+        'Asix Selalu Itu Keren',
+        'Selamat datang di Asix Musix, streaming musik tanpa batas',
+        'Powered by Asix_Studio - wa 0851-1314-8357'
+      ],
+      // Kecepatan running text (piksel per detik). Makin besar makin cepat.
+      runningSpeed: 45
+    };
+  </script>
+
   <style>
-    html, body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      height: 100%;
+    body {
+      font-family: 'Roboto', system-ui, Arial, sans-serif;
+      background-color: #0F0F0F;
+      color: #FFFFFF;
+      overflow-x: hidden;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Custom Scrollbar Minimalis */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
       background: #0F0F0F;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2A2A2A;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #FF6B00;
+    }
+
+    /* Custom Range Slider untuk Progress Bar & Volume */
+    input[type="range"].asix-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      background: #2A2A2A;
+      height: 4px;
+      border-radius: 2px;
+      cursor: pointer;
+    }
+    input[type="range"].asix-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #FF6B00;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    input[type="range"].asix-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.25);
+    }
+
+    /* Equalizer Animation */
+    @keyframes eqBar {
+      0%, 100% { height: 4px; }
+      50% { height: 14px; }
+    }
+    .eq-bar-1 { animation: eqBar 0.7s infinite ease-in-out; }
+    .eq-bar-2 { animation: eqBar 0.5s infinite ease-in-out 0.15s; }
+    .eq-bar-3 { animation: eqBar 0.8s infinite ease-in-out 0.3s; }
+
+    /* Running Text (Marquee) di bawah header */
+    .asix-marquee-track {
+      display: flex;
+      width: max-content;
+      will-change: transform;
+      animation: asixMarquee 30s linear infinite;
+    }
+    .asix-marquee-track:hover {
+      animation-play-state: paused;
+    }
+    .asix-marquee-group {
+      display: flex;
+      flex-shrink: 0;
+    }
+    .asix-marquee-item {
+      display: flex;
+      align-items: center;
+      white-space: nowrap;
+      padding-right: 2.5rem;
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      color: #A3A3A3;
+    }
+    .asix-marquee-item::before {
+      content: "\2022";
+      color: #FF6B00;
+      margin-right: 0.6rem;
+    }
+    @keyframes asixMarquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .asix-marquee-track { animation: none; }
+    }
+
+    /* Kontainer Iframe YouTube Ramah Mobile Browser (iOS Safari & Android Chrome)
+       Menggunakan ukuran 200x112px agar tidak diblokir oleh kebijakan anti-1x1px di HP */
+    .yt-audio-dock-hidden {
+      position: fixed;
+      bottom: 4px;
+      left: 4px;
+      width: 200px;
+      height: 112px;
+      opacity: 0.001;
+      pointer-events: none;
+      z-index: -1;
       overflow: hidden;
     }
-    iframe {
-      display: block;
-      border: 0;
-      width: 100%;
-      height: 100%;
-      height: 100dvh;
+    .yt-audio-dock-visible {
+      position: fixed;
+      bottom: 92px;
+      right: 16px;
+      width: 220px;
+      height: 124px;
+      opacity: 1;
+      pointer-events: auto;
+      z-index: 45;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #FF6B00;
+      background: #000000;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.8);
     }
   </style>
 </head>
-<body>
-  <iframe id="app" title="Asix Musix" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>
+<body class="min-h-screen flex flex-col pb-28">
 
+  <!-- MOBILE-SAFE YOUTUBE IFRAME CONTAINER (Audio Engine) -->
+  <div id="yt-hidden-wrapper" class="yt-audio-dock-hidden">
+    <div id="youtube-audio-player"></div>
+  </div>
+
+  <!-- CUSTOM TOAST NOTIFICATION -->
+  <div id="toast-container" class="fixed top-20 right-4 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
+
+  <!-- HEADER & SEARCH BAR (Sticky Top) -->
+  <header class="sticky top-0 z-40 bg-[#0F0F0F]/95 border-b border-asixBorder">
+    <div class="px-4 lg:px-8 py-3.5">
+      <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+
+        <!-- Brand Identity -->
+        <div class="flex items-center justify-between w-full sm:w-auto">
+          <div class="flex items-center gap-3 cursor-pointer" onclick="loadQuickCategory('Lagu Indonesia Hits Terpopuler')" aria-label="Asix Musix">
+            <img
+              id="brand-logo"
+              alt=""
+              referrerpolicy="no-referrer"
+              loading="lazy"
+              onerror="this.onerror=null;this.src=DEFAULT_COVER_SVG;"
+              class="w-10 h-10 rounded-full object-cover shrink-0 bg-[#181818]"
+            >
+            <div>
+              <h1 class="text-xl font-bold tracking-tight text-white leading-none">
+                Asix<span class="text-asixOrange">Musix</span>
+              </h1>
+              <span class="text-[10px] text-neutral-400 tracking-widest uppercase block mt-0.5">Asix_Studio Audio</span>
+            </div>
+          </div>
+
+          <!-- Status Indicator Mobile -->
+          <div id="api-badge-mobile" class="sm:hidden text-[11px] px-2.5 py-1 rounded border border-asixBorder text-neutral-400">
+            Ready
+          </div>
+        </div>
+
+        <!-- Form Pencarian Interaktif -->
+        <form id="search-form" onsubmit="event.preventDefault(); handleSearchSubmit();" class="w-full sm:max-w-md lg:max-w-lg relative">
+          <div class="relative flex items-center">
+            <i class="fa-solid fa-magnifying-glass absolute left-3.5 text-neutral-400 text-sm"></i>
+            <input
+              type="text"
+              id="search-input"
+              placeholder="Cari lagu, penyanyi, atau judul musik..."
+              autocomplete="off"
+              class="w-full bg-[#181818] text-white text-sm pl-10 pr-24 py-2.5 rounded-full border border-asixBorder focus:border-asixOrange focus:outline-none transition-colors placeholder-neutral-500"
+            >
+            <button
+              type="submit"
+              id="search-btn"
+              class="absolute right-1.5 bg-asixOrange hover:bg-[#e56000] text-[#111111] font-medium text-xs px-4 py-1.5 rounded-full transition-colors flex items-center gap-1.5"
+            >
+              <span>Cari</span>
+            </button>
+          </div>
+        </form>
+
+        <!-- Quick Action Desktop -->
+        <div class="hidden sm:flex items-center gap-2">
+          <span id="player-engine-status" class="text-xs px-3 py-1.5 rounded-full bg-[#181818] border border-asixBorder text-neutral-300 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 inline-block"></span>
+            YT Audio Engine
+          </span>
+        </div>
+
+      </div>
+
+      <!-- Quick Genre Chips -->
+      <div class="max-w-7xl mx-auto mt-3 flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
+        <button type="button" onclick="loadQuickCategory('Lagu Pop Indonesia Terbaru')" class="genre-chip shrink-0 text-xs px-3.5 py-1.5 rounded-full bg-[#181818] hover:bg-asixCardHover border border-asixBorder text-neutral-200 transition-colors">
+          Pop Indonesia
+        </button>
+        <button type="button" onclick="loadQuickCategory('Top Global Hits Music')" class="genre-chip shrink-0 text-xs px-3.5 py-1.5 rounded-full bg-[#181818] hover:bg-asixCardHover border border-asixBorder text-neutral-200 transition-colors">
+          Global Hits
+        </button>
+        <button type="button" onclick="loadQuickCategory('Lagu Acoustic Cafe Santai')" class="genre-chip shrink-0 text-xs px-3.5 py-1.5 rounded-full bg-[#181818] hover:bg-asixCardHover border border-asixBorder text-neutral-200 transition-colors">
+          Acoustic Chill
+        </button>
+        <button type="button" onclick="loadQuickCategory('Lagu Band Indonesia 2000an')" class="genre-chip shrink-0 text-xs px-3.5 py-1.5 rounded-full bg-[#181818] hover:bg-asixCardHover border border-asixBorder text-neutral-200 transition-colors">
+          Nostalgia 2000an
+        </button>
+        <button type="button" onclick="loadQuickCategory('Lo-Fi Beats Study Relax')" class="genre-chip shrink-0 text-xs px-3.5 py-1.5 rounded-full bg-[#181818] hover:bg-asixCardHover border border-asixBorder text-neutral-200 transition-colors">
+          Lo-Fi Focus
+        </button>
+        <button type="button" onclick="loadQuickCategory('Lagu Indie Indonesia Terbaik')" class="genre-chip shrink-0 text-xs px-3.5 py-1.5 rounded-full bg-[#181818] hover:bg-asixCardHover border border-asixBorder text-neutral-200 transition-colors">
+          Indie Lokal
+        </button>
+      </div>
+    </div>
+
+    <!-- RUNNING TEXT (Marquee) - menempel di header, full lebar -->
+    <div id="marquee-strip" class="w-full bg-[#141414] border-t border-asixBorder overflow-hidden py-1.5">
+      <div id="marquee-track" class="asix-marquee-track"></div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT AREA -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 lg:px-8 py-6">
+
+    <!-- Section Title & Info -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+      <div>
+        <h2 id="section-heading" class="text-lg sm:text-xl font-bold text-white tracking-tight">
+          Eksplorasi Musik
+        </h2>
+        <p id="section-subheading" class="text-xs text-neutral-400 mt-0.5">
+          Pilih lagu untuk langsung memutar audio secara streaming
+        </p>
+      </div>
+      <div class="flex items-center gap-2 text-xs text-neutral-400">
+        <span id="track-count-badge" class="bg-[#181818] border border-asixBorder px-3 py-1 rounded-full">0 Lagu</span>
+      </div>
+    </div>
+
+    <!-- Loading Skeleton State -->
+    <div id="loading-state" class="hidden grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+      <div class="bg-[#181818] border border-asixBorder rounded-xl p-3 animate-pulse">
+        <div class="w-full aspect-square bg-[#242424] rounded-lg mb-3"></div>
+        <div class="h-3.5 bg-[#242424] rounded w-4/5 mb-2"></div>
+        <div class="h-3 bg-[#242424] rounded w-1/2"></div>
+      </div>
+      <div class="bg-[#181818] border border-asixBorder rounded-xl p-3 animate-pulse">
+        <div class="w-full aspect-square bg-[#242424] rounded-lg mb-3"></div>
+        <div class="h-3.5 bg-[#242424] rounded w-3/4 mb-2"></div>
+        <div class="h-3 bg-[#242424] rounded w-2/3"></div>
+      </div>
+      <div class="bg-[#181818] border border-asixBorder rounded-xl p-3 animate-pulse">
+        <div class="w-full aspect-square bg-[#242424] rounded-lg mb-3"></div>
+        <div class="h-3.5 bg-[#242424] rounded w-4/5 mb-2"></div>
+        <div class="h-3 bg-[#242424] rounded w-1/2"></div>
+      </div>
+      <div class="bg-[#181818] border border-asixBorder rounded-xl p-3 animate-pulse">
+        <div class="w-full aspect-square bg-[#242424] rounded-lg mb-3"></div>
+        <div class="h-3.5 bg-[#242424] rounded w-3/4 mb-2"></div>
+        <div class="h-3 bg-[#242424] rounded w-1/2"></div>
+      </div>
+      <div class="bg-[#181818] border border-asixBorder rounded-xl p-3 animate-pulse hidden lg:block">
+        <div class="w-full aspect-square bg-[#242424] rounded-lg mb-3"></div>
+        <div class="h-3.5 bg-[#242424] rounded w-4/5 mb-2"></div>
+        <div class="h-3 bg-[#242424] rounded w-2/3"></div>
+      </div>
+    </div>
+
+    <!-- Empty / Initial State -->
+    <div id="empty-state" class="bg-[#181818] border border-asixBorder rounded-xl p-10 text-center my-4">
+      <div class="w-14 h-14 rounded-full bg-[#242424] border border-asixBorder flex items-center justify-center mx-auto mb-3 text-asixOrange text-xl">
+        <i class="fa-solid fa-compact-disc"></i>
+      </div>
+      <h3 class="text-base font-bold text-white mb-1">Mulai Dengarkan Musik Tanpa Batas</h3>
+      <p class="text-xs text-neutral-400 max-w-md mx-auto mb-4">
+        Ketik judul lagu atau nama penyanyi favorit Anda di kolom pencarian atas, atau pilih kategori musik cepat.
+      </p>
+      <button
+        type="button"
+        onclick="loadQuickCategory('Lagu Indonesia Hits Terpopuler')"
+        class="bg-asixOrange hover:bg-[#e56000] text-[#111111] font-medium text-xs px-5 py-2.5 rounded-full transition-colors inline-flex items-center gap-2"
+      >
+        <i class="fa-solid fa-bolt"></i>
+        <span>Muat Lagu Terpopuler</span>
+      </button>
+    </div>
+
+    <!-- Grid Card Hasil Pencarian Lagu -->
+    <div id="tracks-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4"></div>
+
+  </main>
+
+  <!-- BOTTOM PLAYER BAR (Fixed Floating Controller) -->
+  <footer class="fixed bottom-0 left-0 right-0 z-50 bg-[#141414] border-t border-asixBorder px-4 lg:px-8 py-2.5">
+    <div class="max-w-7xl mx-auto flex flex-col gap-1.5">
+
+      <!-- Progress Bar Mobile & Desktop -->
+      <div class="flex items-center gap-3 w-full">
+        <span id="current-time-text" class="text-[11px] font-mono text-neutral-400 w-9 text-right">0:00</span>
+        <input
+          type="range"
+          id="seek-slider"
+          min="0"
+          max="100"
+          value="0"
+          oninput="handleSeekInput(this.value)"
+          onchange="handleSeekChange(this.value)"
+          class="asix-slider flex-1"
+        >
+        <span id="duration-time-text" class="text-[11px] font-mono text-neutral-400 w-9">0:00</span>
+      </div>
+
+      <!-- Controls & Track Info Row -->
+      <div class="flex items-center justify-between gap-4 pt-0.5">
+
+        <!-- Left: Active Track Information -->
+        <div class="flex items-center gap-3 min-w-0 w-2/5 sm:w-1/3">
+          <div class="relative w-11 h-11 rounded-lg bg-[#242424] border border-asixBorder overflow-hidden shrink-0 flex items-center justify-center">
+            <img
+              id="player-thumb"
+              src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23181818'/><circle cx='50' cy='50' r='22' fill='none' stroke='%23FF6B00' stroke-width='4'/></svg>"
+              alt="Cover"
+              referrerpolicy="no-referrer"
+              loading="lazy"
+              class="w-full h-full object-cover"
+            >
+          </div>
+          <div class="min-w-0 flex-1">
+            <p id="player-title" class="text-xs sm:text-sm font-bold text-white truncate">
+              Belum ada lagu diputar
+            </p>
+            <p id="player-artist" class="text-[11px] text-neutral-400 truncate">
+              Pilih lagu dari daftar untuk memutar
+            </p>
+          </div>
+        </div>
+
+        <!-- Center: Playback Buttons (Prev, Play/Pause, Next) -->
+        <div class="flex items-center justify-center gap-3 sm:gap-5 w-1/5 sm:w-1/3">
+          <button
+            type="button"
+            onclick="playPreviousTrack()"
+            title="Lagu Sebelumnya"
+            class="w-8 h-8 rounded-full text-neutral-300 hover:text-white hover:bg-[#242424] flex items-center justify-center transition-colors"
+          >
+            <i class="fa-solid fa-backward-step text-sm"></i>
+          </button>
+
+          <button
+            type="button"
+            id="btn-play-pause"
+            onclick="togglePlayPause()"
+            title="Putar / Jeda"
+            class="w-10 h-10 rounded-full bg-asixOrange hover:bg-[#e56000] text-[#111111] flex items-center justify-center transition-transform active:scale-95"
+          >
+            <i id="icon-play-pause" class="fa-solid fa-play text-sm ml-0.5"></i>
+          </button>
+
+          <button
+            type="button"
+            onclick="playNextTrack()"
+            title="Lagu Selanjutnya"
+            class="w-8 h-8 rounded-full text-neutral-300 hover:text-white hover:bg-[#242424] flex items-center justify-center transition-colors"
+          >
+            <i class="fa-solid fa-forward-step text-sm"></i>
+          </button>
+        </div>
+
+        <!-- Right: Mobile Helper Toggle & Desktop Volume Control -->
+        <div class="flex items-center justify-end gap-2 sm:gap-3 w-2/5 sm:w-1/3">
+          <button
+            type="button"
+            id="btn-toggle-mini"
+            onclick="toggleMiniPlayerView()"
+            title="Tampilkan/Sembunyikan Layar Mini (Bantuan Mobile)"
+            class="text-[11px] px-2.5 py-1.5 rounded-lg bg-[#242424] hover:bg-[#2e2e2e] border border-asixBorder text-neutral-300 flex items-center gap-1.5 transition-colors"
+          >
+            <i id="icon-mini-toggle" class="fa-solid fa-sliders text-asixOrange"></i>
+            <span class="hidden md:inline">Engine</span>
+          </button>
+
+          <div class="hidden sm:flex items-center gap-2">
+            <button
+              type="button"
+              id="btn-mute"
+              onclick="toggleMute()"
+              title="Suara"
+              class="text-neutral-400 hover:text-white text-xs w-7 h-7 flex items-center justify-center"
+            >
+              <i id="icon-volume" class="fa-solid fa-volume-high"></i>
+            </button>
+            <input
+              type="range"
+              id="volume-slider"
+              min="0"
+              max="100"
+              value="85"
+              oninput="handleVolumeChange(this.value)"
+              class="asix-slider w-20 lg:w-24"
+            >
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </footer>
+
+  <!-- CLIENT-SIDE JAVASCRIPT, FETCH API & YOUTUBE IFRAME PLAYER LOGIC -->
   <script>
-    // Link aplikasi Google Apps Script (tidak berubah)
-    var URL_APLIKASI = "https://script.google.com/macros/s/AKfycbwbwTXS2SZAGg-m7EEfUS3wFWLCemsf_IFTOKpVMXXipryjb_KZSeYA5kwPzFvYUJKvIQ/exec";
-    document.getElementById("app").src = URL_APLIKASI;
+    // State Aplikasi
+    var playlistTracks = [];
+    var currentTrackIndex = -1;
+    var ytPlayer = null;
+    var isPlayerReady = false;
+    var isPlaying = false;
+    var isDraggingSeek = false;
+    var progressTimer = null;
+    var isMuted = false;
+    var lastVolume = 85;
+    var isMiniPlayerVisible = false;
+    var nowPlayingInfo = null;
+    var lastMarqueeWidth = 0;
+    var marqueeResizeTimer = null;
+    var activeSearchRequestId = 0;
 
-    // Judul tab default dan batas panjang judul lagu
-    var BASE_TITLE = "Asix Musix - Music Streamer";
-    var APP_SHORT_NAME = "Asix Musix";
     var MAX_SONG_TITLE = 70;
 
-    // Hanya terima pesan dari Google Apps Script (script.google.com / *.googleusercontent.com)
-    function isAllowedOrigin(origin) {
-      if (typeof origin !== "string") return false;
-      if (origin === "https://script.google.com") return true;
-      return /^https:\/\/[a-z0-9.-]+\.googleusercontent\.com$/i.test(origin);
+    // Placeholder SVG Asix_Studio
+    var DEFAULT_COVER_SVG = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300' viewBox='0 0 300 300'><rect width='300' height='300' fill='%23181818'/><circle cx='150' cy='150' r='60' fill='none' stroke='%23FF6B00' stroke-width='8'/><circle cx='150' cy='150' r='18' fill='%23FF6B00'/></svg>";
+
+    /**
+     * 0. Branding Asix Musix: logo, running text, dan judul tab browser dinamis
+     */
+    function applyBrandAssets() {
+      var logoEl = document.getElementById('brand-logo');
+      if (logoEl && ASIX_CONFIG && ASIX_CONFIG.logoSrc) {
+        logoEl.src = ASIX_CONFIG.logoSrc;
+      }
+    }
+
+    function buildMarquee() {
+      var strip = document.getElementById('marquee-strip');
+      var track = document.getElementById('marquee-track');
+      if (!strip || !track) return;
+
+      var items = (ASIX_CONFIG && ASIX_CONFIG.runningText) ? ASIX_CONFIG.runningText : [];
+      if (!items.length) {
+        strip.classList.add('hidden');
+        return;
+      }
+
+      var oneSet = '';
+      for (var i = 0; i < items.length; i++) {
+        oneSet += '<span class="asix-marquee-item">' + escapeHtmlText(items[i]) + '</span>';
+      }
+
+      var group = oneSet;
+      track.innerHTML = '<div class="asix-marquee-group" id="marquee-measure">' + group + '</div>';
+      var measureEl = document.getElementById('marquee-measure');
+      var containerWidth = strip.clientWidth;
+      var guard = 0;
+      while (measureEl && measureEl.offsetWidth < containerWidth && guard < 8) {
+        group += oneSet;
+        measureEl.innerHTML = group;
+        guard++;
+      }
+      var groupWidth = measureEl ? measureEl.offsetWidth : containerWidth;
+
+      track.innerHTML = '<div class="asix-marquee-group">' + group + '</div><div class="asix-marquee-group" aria-hidden="true">' + group + '</div>';
+
+      var speed = (ASIX_CONFIG && ASIX_CONFIG.runningSpeed) ? ASIX_CONFIG.runningSpeed : 45;
+      var duration = Math.max(10, groupWidth / speed);
+      track.style.animationDuration = duration + 's';
+      lastMarqueeWidth = containerWidth;
+    }
+
+    function handleMarqueeResize() {
+      if (marqueeResizeTimer) clearTimeout(marqueeResizeTimer);
+      marqueeResizeTimer = setTimeout(function() {
+        var strip = document.getElementById('marquee-strip');
+        if (strip && strip.clientWidth !== lastMarqueeWidth) {
+          buildMarquee();
+        }
+      }, 300);
     }
 
     function cleanSongTitle(raw) {
-      var text = String(raw || "").replace(/[\u0000-\u001F\u007F]+/g, " ").replace(/\s+/g, " ").trim();
+      var text = String(raw || '').replace(/[\u0000-\u001F\u007F]+/g, ' ').replace(/\s+/g, ' ').trim();
       if (text.length > MAX_SONG_TITLE) {
-        text = text.substring(0, MAX_SONG_TITLE - 1).trim() + "\u2026";
+        text = text.substring(0, MAX_SONG_TITLE - 1).trim() + '\u2026';
       }
       return text;
     }
 
-    // Judul tab mengikuti lagu: "▶ Judul Lagu - Asix Musix" (diputar) / "⏸ Judul Lagu - Asix Musix" (dijeda)
-    window.addEventListener("message", function (event) {
-      if (!isAllowedOrigin(event.origin)) return;
+    // Update judul tab browser langsung: "▶ Judul Lagu - Asix Musix" / "⏸ Judul Lagu - Asix Musix"
+    function syncTabTitle() {
+      var baseTitle = (ASIX_CONFIG && ASIX_CONFIG.baseTitle) ? ASIX_CONFIG.baseTitle : 'Asix Musix - Music Streamer';
+      var appShortName = (ASIX_CONFIG && ASIX_CONFIG.appName) ? ASIX_CONFIG.appName : 'Asix Musix';
+      var songTitle = nowPlayingInfo ? cleanSongTitle(nowPlayingInfo.title) : '';
 
-      var data = event.data;
-      if (!data || typeof data !== "object") return;
-      if (data.source !== "asix-musix" || data.type !== "nowplaying") return;
-
-      var songTitle = cleanSongTitle(data.title);
       if (!songTitle) {
-        document.title = BASE_TITLE;
+        document.title = baseTitle;
         return;
       }
 
-      var prefix = data.playing ? "\u25B6 " : "\u23F8 ";
-      document.title = prefix + songTitle + " - " + APP_SHORT_NAME;
+      var prefix = isPlaying ? '\u25B6 ' : '\u23F8 ';
+      document.title = prefix + songTitle + ' - ' + appShortName;
+    }
+
+    /**
+     * 1. Inisialisasi YouTube IFrame Player API (Dioptimalkan untuk Browser HP)
+     */
+    function initYouTubeIframeAPI() {
+      var tag = document.createElement('script');
+      tag.src = 'https://www.youtube.com/iframe_api';
+      var firstScriptTag = document.getElementsByTagName('script')[0];
+      firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+    }
+
+    window.onYouTubeIframeAPIReady = function() {
+      var playerVars = {
+        'autoplay': 1,
+        'controls': 1,
+        'disablekb': 1,
+        'fs': 0,
+        'modestbranding': 1,
+        'rel': 0,
+        'playsinline': 1
+      };
+
+      if (window.location && window.location.origin && /^https?:\/\//i.test(window.location.origin)) {
+        playerVars.origin = window.location.origin;
+      }
+
+      ytPlayer = new YT.Player('youtube-audio-player', {
+        height: '112',
+        width: '200',
+        videoId: '',
+        playerVars: playerVars,
+        events: {
+          'onReady': onPlayerReady,
+          'onStateChange': onPlayerStateChange,
+          'onError': onPlayerError
+        }
+      });
+    };
+
+    function onPlayerReady(event) {
+      isPlayerReady = true;
+      event.target.setVolume(lastVolume);
+      updateEngineBadge('Audio Siap', true);
+    }
+
+    function onPlayerStateChange(event) {
+      if (event.data === YT.PlayerState.PLAYING) {
+        isPlaying = true;
+        updatePlayPauseButtonUI(true);
+        startProgressTracker();
+        updateActiveCardIndicator();
+        syncTabTitle();
+      } else if (event.data === YT.PlayerState.PAUSED) {
+        isPlaying = false;
+        updatePlayPauseButtonUI(false);
+        stopProgressTracker();
+        updateActiveCardIndicator();
+        syncTabTitle();
+      } else if (event.data === YT.PlayerState.ENDED) {
+        isPlaying = false;
+        updatePlayPauseButtonUI(false);
+        stopProgressTracker();
+        syncTabTitle();
+        playNextTrack();
+      } else if (event.data === YT.PlayerState.BUFFERING) {
+        var icon = document.getElementById('icon-play-pause');
+        if (icon) {
+          icon.className = 'fa-solid fa-spinner fa-spin text-sm';
+        }
+      }
+    }
+
+    function onPlayerError(event) {
+      showToast('Lagu ini dibatasi oleh pemilik hak cipta untuk diputar di luar YouTube. Melompat ke lagu berikutnya...', 'warning');
+      setTimeout(function() {
+        playNextTrack();
+      }, 1500);
+    }
+
+    /**
+     * 2. Komunikasi dengan Backend JSON API Google Apps Script (via fetch)
+     */
+    function handleSearchSubmit() {
+      var inputEl = document.getElementById('search-input');
+      var query = inputEl ? String(inputEl.value).trim() : '';
+
+      if (!query) {
+        showToast('Masukkan kata kunci lagu atau nama penyanyi terlebih dahulu.', 'warning');
+        return;
+      }
+
+      executeTrackSearch(query);
+
+      if (inputEl) {
+        inputEl.value = '';
+      }
+    }
+
+    function loadQuickCategory(categoryQuery) {
+      executeTrackSearch(categoryQuery);
+    }
+
+    function executeTrackSearch(queryText) {
+      var requestId = ++activeSearchRequestId;
+      setLoadingUI(true);
+
+      var headingEl = document.getElementById('section-heading');
+      var subheadingEl = document.getElementById('section-subheading');
+      if (headingEl) headingEl.textContent = 'Hasil Pencarian: "' + queryText + '"';
+      if (subheadingEl) subheadingEl.textContent = 'Menampilkan koleksi musik dari YouTube Data API v3';
+
+      var apiUrl = (ASIX_CONFIG && ASIX_CONFIG.apiUrl) ? ASIX_CONFIG.apiUrl : '';
+      if (!apiUrl) {
+        setLoadingUI(false);
+        showToast('URL Backend Apps Script belum diatur di ASIX_CONFIG.apiUrl.', 'error');
+        return;
+      }
+
+      var endpoint = apiUrl + '?q=' + encodeURIComponent(queryText);
+
+      fetch(endpoint, {
+        method: 'GET',
+        redirect: 'follow'
+      })
+        .then(function(res) {
+          if (!res.ok) {
+            throw new Error('HTTP ' + res.status);
+          }
+          return res.json();
+        })
+        .then(function(response) {
+          if (requestId !== activeSearchRequestId) return;
+          setLoadingUI(false);
+
+          if (response && response.status === 'success') {
+            playlistTracks = response.data || [];
+            currentTrackIndex = -1;
+            renderTracksGrid();
+          } else {
+            var errMsg = (response && response.message) ? response.message : 'Gagal memuat lagu.';
+            showToast(errMsg, 'error');
+            renderTracksGrid();
+          }
+        })
+        .catch(function(err) {
+          if (requestId !== activeSearchRequestId) return;
+          setLoadingUI(false);
+          showToast('Koneksi server gagal: ' + err.message, 'error');
+        });
+    }
+
+    /**
+     * 3. Render DOM Grid Lagu
+     */
+    function renderTracksGrid() {
+      var gridEl = document.getElementById('tracks-grid');
+      var emptyEl = document.getElementById('empty-state');
+      var badgeEl = document.getElementById('track-count-badge');
+
+      if (!gridEl) return;
+
+      if (badgeEl) {
+        badgeEl.textContent = playlistTracks.length + ' Lagu';
+      }
+
+      if (!playlistTracks || playlistTracks.length === 0) {
+        gridEl.innerHTML = '';
+        if (emptyEl) emptyEl.classList.remove('hidden');
+        return;
+      }
+
+      if (emptyEl) emptyEl.classList.add('hidden');
+
+      var htmlBuilder = '';
+      for (var i = 0; i < playlistTracks.length; i++) {
+        var track = playlistTracks[i];
+        var isCurrent = (i === currentTrackIndex);
+        var cardBorder = isCurrent ? 'border-asixOrange bg-[#202020]' : 'border-asixBorder bg-[#181818] hover:bg-asixCardHover';
+        var thumbSrc = track.thumbnail ? track.thumbnail : DEFAULT_COVER_SVG;
+
+        htmlBuilder += '<div id="track-card-' + i + '" onclick="selectTrackByIndex(' + i + ')" class="group cursor-pointer rounded-xl border ' + cardBorder + ' p-3 transition-all flex flex-col justify-between">';
+        htmlBuilder += '  <div>';
+        htmlBuilder += '    <div class="relative w-full aspect-square rounded-lg overflow-hidden bg-[#111111] mb-3 border border-asixBorder">';
+        htmlBuilder += '      <img src="' + escapeHtmlAttr(thumbSrc) + '" alt="' + escapeHtmlAttr(track.title) + '" referrerpolicy="no-referrer" loading="lazy" onerror="this.onerror=null;this.src=\'' + DEFAULT_COVER_SVG + '\';" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">';
+        htmlBuilder += '      <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">';
+        htmlBuilder += '        <div class="w-11 h-11 rounded-full bg-asixOrange text-[#111111] flex items-center justify-center shadow-lg transform translate-y-2 group-hover:translate-y-0 transition-transform">';
+        htmlBuilder += '          <i id="card-icon-' + i + '" class="fa-solid ' + (isCurrent && isPlaying ? 'fa-pause' : 'fa-play ml-0.5') + ' text-sm"></i>';
+        htmlBuilder += '        </div>';
+        htmlBuilder += '      </div>';
+        htmlBuilder += '      <div id="eq-badge-' + i + '" class="' + (isCurrent && isPlaying ? 'flex' : 'hidden') + ' absolute bottom-2 right-2 bg-black/80 backdrop-blur px-2 py-1 rounded-md items-end gap-0.5 h-6 border border-asixOrange/40">';
+        htmlBuilder += '        <span class="w-1 bg-asixOrange rounded-full eq-bar-1"></span>';
+        htmlBuilder += '        <span class="w-1 bg-asixOrange rounded-full eq-bar-2"></span>';
+        htmlBuilder += '        <span class="w-1 bg-asixOrange rounded-full eq-bar-3"></span>';
+        htmlBuilder += '      </div>';
+        htmlBuilder += '    </div>';
+        htmlBuilder += '    <h3 class="text-xs sm:text-sm font-bold text-white line-clamp-2 leading-snug mb-1 group-hover:text-asixOrange transition-colors">' + escapeHtmlText(track.title) + '</h3>';
+        htmlBuilder += '  </div>';
+        htmlBuilder += '  <div class="flex items-center justify-between mt-1 pt-1">';
+        htmlBuilder += '    <p class="text-[11px] text-neutral-400 truncate pr-2">' + escapeHtmlText(track.artist) + '</p>';
+        htmlBuilder += '    <span class="text-[10px] text-neutral-500 uppercase font-mono">AUDIO</span>';
+        htmlBuilder += '  </div>';
+        htmlBuilder += '</div>';
+      }
+
+      gridEl.innerHTML = htmlBuilder;
+    }
+
+    /**
+     * 4. Kontrol Pemutar Audio (Play, Pause, Next, Prev, Seek) — Tanpa simpan riwayat
+     */
+    function selectTrackByIndex(index) {
+      if (index < 0 || index >= playlistTracks.length) return;
+
+      if (index === currentTrackIndex && isPlayerReady) {
+        togglePlayPause();
+        return;
+      }
+
+      currentTrackIndex = index;
+      var track = playlistTracks[currentTrackIndex];
+
+      nowPlayingInfo = { title: track.title, artist: track.artist };
+      syncTabTitle();
+
+      var titleEl = document.getElementById('player-title');
+      var artistEl = document.getElementById('player-artist');
+      var thumbEl = document.getElementById('player-thumb');
+
+      if (titleEl) titleEl.textContent = track.title;
+      if (artistEl) artistEl.textContent = track.artist;
+      if (thumbEl) {
+        thumbEl.src = track.thumbnail ? track.thumbnail : DEFAULT_COVER_SVG;
+        thumbEl.onerror = function() {
+          this.onerror = null;
+          this.src = DEFAULT_COVER_SVG;
+        };
+      }
+
+      var seekEl = document.getElementById('seek-slider');
+      var curTimeEl = document.getElementById('current-time-text');
+      var durTimeEl = document.getElementById('duration-time-text');
+      if (seekEl) seekEl.value = 0;
+      if (curTimeEl) curTimeEl.textContent = '0:00';
+      if (durTimeEl) durTimeEl.textContent = '0:00';
+
+      updateActiveCardIndicator();
+
+      if (isPlayerReady && ytPlayer && typeof ytPlayer.loadVideoById === 'function') {
+        ytPlayer.loadVideoById({
+          videoId: track.videoId,
+          startSeconds: 0
+        });
+        setTimeout(function() {
+          if (ytPlayer && typeof ytPlayer.playVideo === 'function') {
+            ytPlayer.playVideo();
+          }
+        }, 150);
+      } else {
+        showToast('Menyiapkan pemutar audio YouTube, mohon tunggu...', 'info');
+      }
+    }
+
+    function toggleMiniPlayerView() {
+      var wrapper = document.getElementById('yt-hidden-wrapper');
+      if (!wrapper) return;
+      isMiniPlayerVisible = !isMiniPlayerVisible;
+      if (isMiniPlayerVisible) {
+        wrapper.className = 'yt-audio-dock-visible';
+        showToast('Layar Engine ditampilkan. Jika di HP iPhone/Android suara tertahan, ketuk tombol Play pada layar kecil ini 1 kali.', 'info');
+      } else {
+        wrapper.className = 'yt-audio-dock-hidden';
+      }
+    }
+
+    function togglePlayPause() {
+      if (currentTrackIndex === -1) {
+        if (playlistTracks.length > 0) {
+          selectTrackByIndex(0);
+        } else {
+          showToast('Pilih atau cari lagu terlebih dahulu untuk diputar.', 'warning');
+        }
+        return;
+      }
+
+      if (!isPlayerReady || !ytPlayer) {
+        showToast('Audio engine sedang dimuat...', 'info');
+        return;
+      }
+
+      var state = ytPlayer.getPlayerState();
+      if (state === YT.PlayerState.PLAYING) {
+        ytPlayer.pauseVideo();
+      } else {
+        ytPlayer.playVideo();
+      }
+    }
+
+    function playNextTrack() {
+      if (playlistTracks.length === 0) return;
+      var nextIndex = currentTrackIndex + 1;
+      if (nextIndex >= playlistTracks.length) {
+        nextIndex = 0;
+      }
+      selectTrackByIndex(nextIndex);
+    }
+
+    function playPreviousTrack() {
+      if (playlistTracks.length === 0) return;
+      var prevIndex = currentTrackIndex - 1;
+      if (prevIndex < 0) {
+        prevIndex = playlistTracks.length - 1;
+      }
+      selectTrackByIndex(prevIndex);
+    }
+
+    function handleSeekInput(sliderVal) {
+      isDraggingSeek = true;
+      if (isPlayerReady && ytPlayer && typeof ytPlayer.getDuration === 'function') {
+        var duration = ytPlayer.getDuration();
+        if (duration > 0) {
+          var previewTime = (sliderVal / 100) * duration;
+          var curTimeEl = document.getElementById('current-time-text');
+          if (curTimeEl) curTimeEl.textContent = formatSeconds(previewTime);
+        }
+      }
+    }
+
+    function handleSeekChange(sliderVal) {
+      if (isPlayerReady && ytPlayer && typeof ytPlayer.getDuration === 'function') {
+        var duration = ytPlayer.getDuration();
+        if (duration > 0) {
+          var targetSeconds = (sliderVal / 100) * duration;
+          ytPlayer.seekTo(targetSeconds, true);
+        }
+      }
+      isDraggingSeek = false;
+    }
+
+    function handleVolumeChange(val) {
+      var volumeInt = parseInt(val, 10);
+      lastVolume = volumeInt;
+      if (isPlayerReady && ytPlayer && typeof ytPlayer.setVolume === 'function') {
+        ytPlayer.setVolume(volumeInt);
+        if (volumeInt > 0 && isMuted) {
+          ytPlayer.unMute();
+          isMuted = false;
+        }
+      }
+      updateVolumeIcon(volumeInt);
+    }
+
+    function toggleMute() {
+      if (!isPlayerReady || !ytPlayer) return;
+      var volSlider = document.getElementById('volume-slider');
+      if (isMuted) {
+        ytPlayer.unMute();
+        isMuted = false;
+        ytPlayer.setVolume(lastVolume || 85);
+        if (volSlider) volSlider.value = lastVolume || 85;
+        updateVolumeIcon(lastVolume || 85);
+      } else {
+        ytPlayer.mute();
+        isMuted = true;
+        if (volSlider) volSlider.value = 0;
+        updateVolumeIcon(0);
+      }
+    }
+
+    function updateVolumeIcon(vol) {
+      var iconEl = document.getElementById('icon-volume');
+      if (!iconEl) return;
+      if (vol === 0 || isMuted) {
+        iconEl.className = 'fa-solid fa-volume-xmark text-asixOrange';
+      } else if (vol < 50) {
+        iconEl.className = 'fa-solid fa-volume-low';
+      } else {
+        iconEl.className = 'fa-solid fa-volume-high';
+      }
+    }
+
+    /**
+     * 5. Progress Tracker & UI Helpers
+     */
+    function startProgressTracker() {
+      stopProgressTracker();
+      progressTimer = setInterval(function() {
+        if (!isDraggingSeek && isPlayerReady && ytPlayer && typeof ytPlayer.getCurrentTime === 'function') {
+          var current = ytPlayer.getCurrentTime() || 0;
+          var duration = ytPlayer.getDuration() || 0;
+
+          var curTimeEl = document.getElementById('current-time-text');
+          var durTimeEl = document.getElementById('duration-time-text');
+          var seekEl = document.getElementById('seek-slider');
+
+          if (curTimeEl) curTimeEl.textContent = formatSeconds(current);
+          if (durTimeEl) durTimeEl.textContent = formatSeconds(duration);
+
+          if (seekEl && duration > 0) {
+            var percent = (current / duration) * 100;
+            seekEl.value = Math.min(100, Math.max(0, percent));
+          }
+        }
+      }, 500);
+    }
+
+    function stopProgressTracker() {
+      if (progressTimer) {
+        clearInterval(progressTimer);
+        progressTimer = null;
+      }
+    }
+
+    function updatePlayPauseButtonUI(playing) {
+      var icon = document.getElementById('icon-play-pause');
+      if (!icon) return;
+      if (playing) {
+        icon.className = 'fa-solid fa-pause text-sm';
+      } else {
+        icon.className = 'fa-solid fa-play text-sm ml-0.5';
+      }
+    }
+
+    function updateActiveCardIndicator() {
+      for (var i = 0; i < playlistTracks.length; i++) {
+        var cardEl = document.getElementById('track-card-' + i);
+        var eqEl = document.getElementById('eq-badge-' + i);
+        var iconEl = document.getElementById('card-icon-' + i);
+
+        var isThisActive = (i === currentTrackIndex);
+        if (cardEl) {
+          if (isThisActive) {
+            cardEl.className = 'group cursor-pointer rounded-xl border border-asixOrange bg-[#202020] p-3 transition-all flex flex-col justify-between';
+          } else {
+            cardEl.className = 'group cursor-pointer rounded-xl border border-asixBorder bg-[#181818] hover:bg-asixCardHover p-3 transition-all flex flex-col justify-between';
+          }
+        }
+
+        if (eqEl) {
+          if (isThisActive && isPlaying) {
+            eqEl.className = 'flex absolute bottom-2 right-2 bg-black/80 backdrop-blur px-2 py-1 rounded-md items-end gap-0.5 h-6 border border-asixOrange/40';
+          } else {
+            eqEl.className = 'hidden absolute bottom-2 right-2 bg-black/80 backdrop-blur px-2 py-1 rounded-md items-end gap-0.5 h-6 border border-asixOrange/40';
+          }
+        }
+
+        if (iconEl) {
+          if (isThisActive && isPlaying) {
+            iconEl.className = 'fa-solid fa-pause text-sm';
+          } else {
+            iconEl.className = 'fa-solid fa-play ml-0.5 text-sm';
+          }
+        }
+      }
+    }
+
+    function setLoadingUI(isLoading) {
+      var loader = document.getElementById('loading-state');
+      var grid = document.getElementById('tracks-grid');
+      var empty = document.getElementById('empty-state');
+      var btn = document.getElementById('search-btn');
+
+      if (isLoading) {
+        if (loader) loader.classList.remove('hidden');
+        if (grid) grid.classList.add('hidden');
+        if (empty) empty.classList.add('hidden');
+        if (btn) btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i>';
+      } else {
+        if (loader) loader.classList.add('hidden');
+        if (grid) grid.classList.remove('hidden');
+        if (btn) btn.innerHTML = '<span>Cari</span>';
+      }
+    }
+
+    function updateEngineBadge(text, isReady) {
+      var badge = document.getElementById('player-engine-status');
+      var badgeMob = document.getElementById('api-badge-mobile');
+      var dotColor = isReady ? 'bg-emerald-500' : 'bg-amber-500';
+      if (badge) {
+        badge.innerHTML = '<span class="w-2 h-2 rounded-full ' + dotColor + ' inline-block"></span> ' + escapeHtmlText(text);
+      }
+      if (badgeMob) {
+        badgeMob.textContent = text;
+      }
+    }
+
+    function formatSeconds(sec) {
+      var totalSec = Math.floor(sec || 0);
+      var minutes = Math.floor(totalSec / 60);
+      var seconds = totalSec % 60;
+      return minutes + ':' + (seconds < 10 ? '0' : '') + seconds;
+    }
+
+    function escapeHtmlText(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function escapeHtmlAttr(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function showToast(message, type) {
+      var container = document.getElementById('toast-container');
+      if (!container) return;
+
+      var borderColor = 'border-asixBorder';
+      var iconClass = 'fa-solid fa-circle-info text-asixOrange';
+
+      if (type === 'error') {
+        borderColor = 'border-red-500';
+        iconClass = 'fa-solid fa-triangle-exclamation text-red-500';
+      } else if (type === 'warning') {
+        borderColor = 'border-amber-500';
+        iconClass = 'fa-solid fa-circle-exclamation text-amber-500';
+      }
+
+      var toastEl = document.createElement('div');
+      toastEl.className = 'pointer-events-auto bg-[#181818] border ' + borderColor + ' text-white px-4 py-3 rounded-xl shadow-lg flex items-start gap-3 text-xs transition-opacity duration-300';
+      toastEl.innerHTML = '<i class="' + iconClass + ' mt-0.5 text-sm"></i><div class="flex-1 leading-relaxed">' + escapeHtmlText(message) + '</div>';
+
+      container.appendChild(toastEl);
+
+      setTimeout(function() {
+        toastEl.style.opacity = '0';
+        setTimeout(function() {
+          if (toastEl.parentNode) {
+            toastEl.parentNode.removeChild(toastEl);
+          }
+        }, 300);
+      }, 4000);
+    }
+
+    /**
+     * 6. Bootstrapping saat halaman selesai dimuat
+     */
+    window.addEventListener('DOMContentLoaded', function() {
+      applyBrandAssets();
+      buildMarquee();
+      window.addEventListener('resize', handleMarqueeResize);
+
+      initYouTubeIframeAPI();
+      loadQuickCategory('Lagu Indonesia Hits Terpopuler');
     });
   </script>
 </body>
