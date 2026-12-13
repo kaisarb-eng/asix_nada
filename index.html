@@ -4,7 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#0F0F0F">
-  <title>asixnada - Music Streamer</title>
+  <meta name="description" content="Asix Musix - Music Streamer by Asix_Studio. Asix Selalu Itu Keren.">
+  <title>Asix Musix - Music Streamer</title>
+
+  <!-- Favicon (file ada di folder yang sama dengan index.html ini) -->
+  <link rel="icon" href="favicon.ico?v=2" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=2">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
+
   <style>
     html, body {
       margin: 0;
@@ -24,11 +31,50 @@
   </style>
 </head>
 <body>
-  <iframe id="app" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>
+  <iframe id="app" title="Asix Musix" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>
 
   <script>
+    // Link aplikasi Google Apps Script (tidak berubah)
     var URL_APLIKASI = "https://script.google.com/macros/s/AKfycbwbwTXS2SZAGg-m7EEfUS3wFWLCemsf_IFTOKpVMXXipryjb_KZSeYA5kwPzFvYUJKvIQ/exec";
     document.getElementById("app").src = URL_APLIKASI;
+
+    // Judul tab default dan batas panjang judul lagu
+    var BASE_TITLE = "Asix Musix - Music Streamer";
+    var APP_SHORT_NAME = "Asix Musix";
+    var MAX_SONG_TITLE = 70;
+
+    // Hanya terima pesan dari Google Apps Script (script.google.com / *.googleusercontent.com)
+    function isAllowedOrigin(origin) {
+      if (typeof origin !== "string") return false;
+      if (origin === "https://script.google.com") return true;
+      return /^https:\/\/[a-z0-9.-]+\.googleusercontent\.com$/i.test(origin);
+    }
+
+    function cleanSongTitle(raw) {
+      var text = String(raw || "").replace(/[\u0000-\u001F\u007F]+/g, " ").replace(/\s+/g, " ").trim();
+      if (text.length > MAX_SONG_TITLE) {
+        text = text.substring(0, MAX_SONG_TITLE - 1).trim() + "\u2026";
+      }
+      return text;
+    }
+
+    // Judul tab mengikuti lagu: "▶ Judul Lagu - Asix Musix" (diputar) / "⏸ Judul Lagu - Asix Musix" (dijeda)
+    window.addEventListener("message", function (event) {
+      if (!isAllowedOrigin(event.origin)) return;
+
+      var data = event.data;
+      if (!data || typeof data !== "object") return;
+      if (data.source !== "asix-musix" || data.type !== "nowplaying") return;
+
+      var songTitle = cleanSongTitle(data.title);
+      if (!songTitle) {
+        document.title = BASE_TITLE;
+        return;
+      }
+
+      var prefix = data.playing ? "\u25B6 " : "\u23F8 ";
+      document.title = prefix + songTitle + " - " + APP_SHORT_NAME;
+    });
   </script>
 </body>
 </html>
